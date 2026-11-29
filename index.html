@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CONNEXT is an interactive English learning web application helping university students master linking words and transition words through structured lessons, mini-games, and a final quiz.">
+  <title>CONNEXT | Connect Ideas. Make Your English Flow.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="svg-symbols" aria-hidden="true">
+    <defs>
+      <symbol id="logo-connext" viewBox="0 0 28 28">
+        <rect x="2" y="8" width="10" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"></rect>
+        <rect x="16" y="8" width="10" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"></rect>
+        <line x1="10" y1="14" x2="18" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+      </symbol>
+      <symbol id="icon-addition" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+        <path d="M12 7v10M7 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="icon-contrast" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+        <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"></path>
+      </symbol>
+      <symbol id="icon-cause-effect" viewBox="0 0 24 24">
+        <circle cx="5" cy="12" r="2" fill="currentColor"></circle>
+        <circle cx="19" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+        <path d="M8 12h7m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </symbol>
+      <symbol id="icon-sequence" viewBox="0 0 24 24">
+        <circle cx="6" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+        <circle cx="18" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+        <circle cx="6" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+        <path d="M8 7.5 16 10.5M16 13.5l-8 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="icon-comparison" viewBox="0 0 24 24">
+        <path d="M4 8h7v8H4ZM13 8h7v8h-7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+        <path d="M7.5 11v2M16.5 11v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="icon-example" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h10M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        <circle cx="18" cy="12" r="2" fill="currentColor"></circle>
+      </symbol>
+      <symbol id="icon-match" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="7" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect>
+        <rect x="14" y="5" width="7" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect>
+        <path d="m10 12 4-2m-4 2 4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="icon-gap" viewBox="0 0 24 24">
+        <path d="M4 6h6M14 6h6M4 12h4M16 12h4M4 18h6M14 18h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        <rect x="9" y="9" width="6" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect>
+      </symbol>
+      <symbol id="icon-order" viewBox="0 0 24 24">
+        <path d="M5 7h14M5 12h10M5 17h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        <path d="m17 15 3 2-3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+        <path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </symbol>
+      <symbol id="icon-timer" viewBox="0 0 24 24">
+        <circle cx="12" cy="13" r="7" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+        <path d="M9 3h6M12 6v2M12 13l3-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="icon-quiz" viewBox="0 0 24 24">
+        <rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect>
+        <path d="M9 8h6M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+      </symbol>
+    </defs>
+  </svg>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <a href="#home" id="brand-link" class="brand" data-nav="home" aria-label="CONNEXT home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="brand-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="8" width="10" height="12" rx="3" stroke="currentColor" stroke-width="2"></rect>
+            <rect x="16" y="8" width="10" height="12" rx="3" stroke="currentColor" stroke-width="2"></rect>
+            <line x1="10" y1="14" x2="18" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+          </svg>
+        </span>
+        <span class="brand-text-group">
+          <span class="brand-name">CONNEXT</span>
+          <span class="brand-tagline">Connect ideas. Make your English flow.</span>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="menu-toggle-label">Menu</span>
+        </button>
+
+        <ul id="nav-menu" class="nav-list">
+          <li class="nav-item">
+            <a href="#home" id="nav-home" class="nav-link active" data-nav="home" aria-current="page">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="#learn" id="nav-learn" class="nav-link" data-nav="learn">Learn</a>
+          </li>
+          <li class="nav-item">
+            <a href="#games" id="nav-games" class="nav-link" data-nav="games">Games</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content">
+    <!-- Section 1: Home overview, progress summary, category preview, and featured game -->
+    <section id="home" class="page-section active" aria-labelledby="home-hero-heading">
+      <div class="hero-block">
+        <p class="hero-welcome">Welcome to CONNEXT</p>
+        <h1 id="home-hero-heading" class="hero-title">Connect your ideas. Master your English.</h1>
+        <p class="hero-description">
+          Discover how linking words make your sentences clearer, smoother, and more meaningful.
+        </p>
+        <div class="hero-actions">
+          <button type="button" id="cta-start-learning" class="btn btn-primary" data-nav="learn" data-action="navigate">
+            Start Learning
+          </button>
+          <button type="button" id="cta-explore-games" class="btn btn-secondary" data-nav="games" data-action="navigate">
+            Explore Games
+          </button>
+        </div>
+      </div>
+
+      <section class="home-progress-section" aria-labelledby="home-progress-heading">
+        <div class="section-header">
+          <h2 id="home-progress-heading">Learning Progress Overview</h2>
+          <p class="section-subtitle">Track completed lessons, mini-games, and your latest quiz attempt.</p>
+        </div>
+
+        <div id="home-progress-card" class="progress-dashboard-card">
+          <p id="home-progress-status" class="state-message state-empty" role="status" aria-live="polite">
+            No study activity recorded yet. Start Lesson 1 or open a mini-game to record your progress.
+          </p>
+          <p id="home-progress-loading" class="state-message state-loading" hidden>
+            Loading your saved study progress...
+          </p>
+          <p id="home-progress-error" class="state-message state-error" role="alert" hidden>
+            Saved progress could not be read. Showing baseline values for this session.
+          </p>
+
+          <dl class="progress-metrics-grid">
+            <div class="metric-item metric-item-primary">
+              <dt>Overall Progress</dt>
+              <dd>
+                <span id="overall-progress" class="metric-value" data-progress-metric="overall">0%</span>
+                <progress id="overall-progress-bar" class="progress-bar" value="0" max="100" aria-label="Overall progress percentage">
+                  0%
+                </progress>
+              </dd>
+            </div>
+            <div class="metric-item">
+              <dt>Completed Lessons</dt>
+              <dd>
+                <span id="completed-lessons" class="metric-value" data-progress-metric="lessons">0 / 6</span>
+              </dd>
+            </div>
+            <div class="metric-item">
+              <dt>Games Completed</dt>
+              <dd>
+                <span id="completed-games" class="metric-value" data-progress-metric="games">0 / 5</span>
+              </dd>
+            </div>
+            <div class="metric-item">
+              <dt>Latest Quiz Score</dt>
+              <dd>
+                <span id="latest-quiz-score" class="metric-value" data-progress-metric="quiz">Not attempted</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="home-categories-section" aria-labelledby="home-categories-heading">
+        <div class="section-header">
+          <h2 id="home-categories-heading">Core Linking Word Categories</h2>
+          <p class="section-subtitle">
+            Preview six high-frequency relationships used in essays, reports, and class discussions.
+          </p>
+        </div>
+
+        <div class="category-preview-grid">
+          <article class="preview-card" data-category="addition">
+            <div class="preview-card-header">
+              <span class="icon-placeholder" data-icon="addition" aria-hidden="true">
+                <svg class="card-logo" aria-hidden="true"><use href="#icon-addition"></use></svg>
+              </span>
+              <h3>Addition</h3>
+            </div>
+            <p class="preview-description">Add supporting points, extra evidence, or related arguments.</p>
+            <p class="preview-examples">
+              <strong>Examples:</strong> Furthermore, Moreover, In addition, Also
+            </p>
+          </article>
+
+          <article class="preview-card" data-category="contrast">
+            <div class="preview-card-header">
+              <span class="icon-placeholder" data-icon="contrast" aria-hidden="true">
+                <svg class="card-logo" aria-hidden="true"><use href="#icon-contrast"></use></svg>
+              </span>
+              <h3>Contrast</h3>
+            </div>
+            <p class="preview-description">Introduce an opposing viewpoint, exception, or unexpected shift.</p>
+            <p class="preview-examples">
+              <strong>Examples:</strong> However, Nevertheless, On the other hand, Whereas
+            </p>
+          </article>
+
+          <article class="preview-card" data-category="cause-effect">
+            <div class="preview-card-header">
+              <span class="icon-placeholder" data-icon="cause-effect" aria-hidden="true">
+                <svg class="card-logo" aria-hidden="true"><use href="#icon-cause-effect"></use></svg>
+              </span>
+              <h3>Cause and Effect</h3>
+            </div>
+            <p class="preview-description">Connect reasons and conditions directly to their outcomes.</p>
+            <p class="preview-examples">
+              <strong>Examples:</strong> Therefore, Consequently, As a result, Because
+            </p>
+          </article>
+
+          <article class="preview-card" data-category="sequence">
+            <div class="preview-card-header">
+              <span class="icon-placeholder" data-icon="sequence" aria-hidden="true">
+                <svg class="card-logo" aria-hidden="true"><use href="#icon-sequence"></use></svg>
+              </span>
+              <h3>Sequence</h3>
+            </div>
+            <p class="preview-description">Organize steps, research stages, and chronological events clearly.</p>
+            <p class="preview-examples">
+              <strong>Examples:</strong> First, Next, Subsequently, Finally
+            </p>
+          </article>
+
+          <article class="preview-card" data-category="comparison">
+            <div class="preview-card-header">
+              <span class="icon-placeholder" data-icon="comparison" aria-hidden="true">
+                <svg class="card-logo" aria-hidden="true"><use href="#icon-comparison"></use></svg>
+              </span>
+              <h3>Comparison</h3>
+            </div>
+            <p class="preview-description">Show shared patterns or parallel findings between two ideas.</p>
+            <p class="preview-examples">
+              <strong>Examples:</strong> Similarly, Likewise, In the same way
+            </p>
+          </article>
+
+          <article class="preview-card" data-category="examples">
+            <div class="preview-card-header">
+              <span class="icon-placeholder" data-icon="examples" aria-hidden="true">
+                <svg class="card-logo" aria-hidden="true"><use href="#icon-example"></use></svg>
+              </span>
+              <h3>Examples</h3>
+            </div>
+            <p class="preview-description">Illustrate broad claims with specific evidence or concrete cases.</p>
+            <p class="preview-examples">
+              <strong>Examples:</strong> For example, For instance, Such as
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <div class="home-spotlight-row">
+        <section class="featured-game-section" aria-labelledby="featured-game-heading">
+          <h2 id="featured-game-heading">Featured Mini-Game</h2>
+          <article class="featured-game-card" data-featured-game="connector-challenge">
+            <div class="featured-game-icon">
+              <span class="game-icon-placeholder" data-icon="connector-challenge" aria-hidden="true">
+                <svg class="card-logo" aria-hidden="true"><use href="#icon-timer"></use></svg>
+              </span>
+            </div>
+            <div class="featured-game-body">
+              <h3>Connector Challenge</h3>
+              <p>
+                Race the clock to pick the transition word that preserves logic and grammar inside multi-sentence academic passages.
+              </p>
+              <button
+                type="button"
+                id="home-play-connector-challenge"
+                class="btn btn-primary"
+                data-nav="games"
+                data-launch-game="game-connector-challenge"
+              >
+                Play Connector Challenge
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <aside class="motivational-note" aria-labelledby="motivational-heading">
+          <h2 id="motivational-heading">Write With Clear Flow</h2>
+          <p>
+            Strong academic writing depends on how clearly one sentence prepares the reader for the next.
+            Regular practice with linking words helps you avoid choppy paragraphs, prevent grammar slips,
+            and present university essays with steady, logical momentum.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Structured 6-lesson curriculum -->
+    <section id="learn" class="page-section" aria-labelledby="learn-section-heading">
+      <header class="section-header learn-header">
+        <div>
+          <h2 id="learn-section-heading">Linking Words Curriculum</h2>
+          <p class="section-subtitle">
+            Work through six focused lessons covering definitions, categories, punctuation rules, academic cohesion, and common errors.
+          </p>
+        </div>
+        <p class="learn-progress-summary" aria-live="polite">
+          Lessons completed: <strong id="learn-completed-count">0</strong> / 6
+        </p>
+      </header>
+
+      <nav class="lesson-selector" aria-label="Lesson selector">
+        <ul class="lesson-nav-list">
+          <li>
+            <button
+              type="button"
+              id="select-lesson-introduction"
+              class="lesson-nav-btn active"
+              data-lesson="lesson-introduction"
+              aria-current="step"
+            >
+              <span class="lesson-nav-number">Lesson 1</span>
+              <span class="lesson-nav-title">Introduction to Linking Words</span>
+              <span class="lesson-status-label" data-lesson-status="lesson-introduction">Not completed</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              id="select-lesson-categories"
+              class="lesson-nav-btn"
+              data-lesson="lesson-categories"
+            >
+              <span class="lesson-nav-number">Lesson 2</span>
+              <span class="lesson-nav-title">Types of Linking Words</span>
+              <span class="lesson-status-label" data-lesson-status="lesson-categories">Not completed</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              id="select-lesson-usage"
+              class="lesson-nav-btn"
+              data-lesson="lesson-usage"
+            >
+              <span class="lesson-nav-number">Lesson 3</span>
+              <span class="lesson-nav-title">How to Use Linking Words</span>
+              <span class="lesson-status-label" data-lesson-status="lesson-usage">Not completed</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              id="select-lesson-grammar"
+              class="lesson-nav-btn"
+              data-lesson="lesson-grammar"
+            >
+              <span class="lesson-nav-number">Lesson 4</span>
+              <span class="lesson-nav-title">Punctuation and Grammar</span>
+              <span class="lesson-status-label" data-lesson-status="lesson-grammar">Not completed</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              id="select-lesson-academic-writing"
+              class="lesson-nav-btn"
+              data-lesson="lesson-academic-writing"
+            >
+              <span class="lesson-nav-number">Lesson 5</span>
+              <span class="lesson-nav-title">Linking Words in Academic Writing</span>
+              <span class="lesson-status-label" data-lesson-status="lesson-academic-writing">Not completed</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              id="select-lesson-mistakes"
+              class="lesson-nav-btn"
+              data-lesson="lesson-mistakes"
+            >
+              <span class="lesson-nav-number">Lesson 6</span>
+              <span class="lesson-nav-title">Common Mistakes</span>
+              <span class="lesson-status-label" data-lesson-status="lesson-mistakes">Not completed</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="lessons-container">
+        <!-- Lesson 1 -->
+        <article id="lesson-introduction" class="lesson-panel active" data-lesson-panel="lesson-introduction" aria-labelledby="lesson-1-title">
+          <header class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 1 of 6</p>
+              <h3 id="lesson-1-title">Introduction to Linking Words</h3>
+            </div>
+            <span class="lesson-completion-badge" data-lesson-badge="lesson-introduction">In progress</span>
+          </header>
+
+          <div class="lesson-content">
+            <section class="lesson-block">
+              <h4>What Linking Words and Transition Words Are</h4>
+              <p>
+                <strong>Linking words</strong> are words and short phrases that show the logical relationship between parts of a text.
+                In writing and speaking classes, the terms <em>linking words</em>, <em>connectors</em>, and <em>transition words</em> are closely related.
+                Broadly, linking words include conjunctions inside sentences (such as <em>and</em>, <em>because</em>, and <em>although</em>) as well as
+                <strong>transition words</strong> (such as <em>however</em>, <em>therefore</em>, and <em>furthermore</em>) that bridge separate sentences and paragraphs.
+              </p>
+            </section>
+
+            <section class="lesson-block">
+              <h4>Purpose and Importance</h4>
+              <p>
+                Without connectors, readers must guess whether the next sentence adds proof, raises a contrast, or states a result.
+                Linking words act like road signs: they clarify your reasoning, prevent abrupt jumps between claims, and help academic essays read as one unified argument rather than isolated statements.
+              </p>
+            </section>
+
+            <section class="lesson-block">
+              <h4>How They Connect at Four Levels</h4>
+              <ul class="lesson-list">
+                <li><strong>Words:</strong> Join two single concepts inside a clause.</li>
+                <li><strong>Phrases:</strong> Link noun groups, prepositional phrases, or parallel actions.</li>
+                <li><strong>Sentences:</strong> Signal how one independent sentence builds on or contrasts with the previous sentence.</li>
+                <li><strong>Paragraphs:</strong> Guide the reader smoothly from one major section of an essay to the next.</li>
+              </ul>
+            </section>
+
+            <div class="lesson-examples">
+              <h4>Example Sentences</h4>
+              <ul class="example-list">
+                <li><strong>Connecting words:</strong> The course covers both syntax <em>and</em> semantics.</li>
+                <li><strong>Connecting phrases:</strong> She completed the lab report on time, <em>as well as</em> the peer review.</li>
+                <li><strong>Connecting sentences:</strong> Enrollment rose by 15 percent this semester. <em>However</em>, classroom space stayed the same.</li>
+                <li><strong>Connecting paragraphs:</strong> <em>Consequently</em>, the department decided to schedule additional evening seminars.</li>
+              </ul>
+            </div>
+
+            <details class="lesson-details">
+              <summary>Expand note: Linking words in everyday speech versus university writing</summary>
+              <div class="details-body">
+                <p>
+                  In conversation, speakers often rely on <em>so</em>, <em>but</em>, and <em>also</em>.
+                  Academic essays keep those basic words, yet also use more precise transitions such as
+                  <em>nevertheless</em>, <em>consequently</em>, and <em>in addition</em> to specify exact logical relationships.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <footer class="lesson-controls">
+            <button type="button" class="btn btn-complete" data-complete-lesson="lesson-introduction" aria-pressed="false">
+              Mark Lesson Complete
+            </button>
+            <div class="lesson-nav-actions">
+              <button type="button" class="btn btn-primary" data-next-lesson="lesson-categories">
+                Next Lesson: Types of Linking Words
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Lesson 2 -->
+        <article id="lesson-categories" class="lesson-panel" data-lesson-panel="lesson-categories" aria-labelledby="lesson-2-title">
+          <header class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 2 of 6</p>
+              <h3 id="lesson-2-title">Types of Linking Words</h3>
+            </div>
+            <span class="lesson-completion-badge" data-lesson-badge="lesson-categories">Not started</span>
+          </header>
+
+          <div class="lesson-content">
+            <p class="lesson-intro">
+              Different connectors perform specific logical jobs. Study each of the ten core categories below, paying attention to both their meaning and sentence placement.
+            </p>
+
+            <div class="lesson-categories-grid">
+              <section class="category-detail-card" data-category-detail="addition">
+                <h4>1. Addition</h4>
+                <p><strong>Function:</strong> Adds a supporting point, second reason, or extra evidence to the same line of thought.</p>
+                <p><strong>Examples:</strong> Furthermore, Moreover, In addition, Also, Besides</p>
+                <div class="lesson-examples">
+                  <p><strong>Example sentences:</strong></p>
+                  <ul>
+                    <li>The library stays open until midnight. <em>Furthermore</em>, students can book quiet study rooms online.</li>
+                    <li>Solar panels lower electricity bills. <em>Moreover</em>, they reduce campus carbon emissions.</li>
+                    <li><em>In addition</em> to weekly lectures, the module includes a practical workshop.</li>
+                    <li>The survey measured sleep duration; it <em>also</em> tracked screen time before bed.</li>
+                    <li>I cannot attend the meeting today; <em>besides</em>, the final report is not ready yet.</li>
+                  </ul>
+                </div>
+                <p class="category-explanation">
+                  <strong>Explanation:</strong> Use <em>furthermore</em> and <em>moreover</em> in formal writing when adding a stronger or equally weighty point. <em>Besides</em> fits informal or persuasive contexts.
+                </p>
+              </section>
+
+              <section class="category-detail-card" data-category-detail="contrast">
+                <h4>2. Contrast</h4>
+                <p><strong>Function:</strong> Highlights a difference, unexpected shift, or opposing claim between two ideas.</p>
+                <p><strong>Examples:</strong> However, Nevertheless, On the other hand, Although, Whereas, Even though</p>
+                <div class="lesson-examples">
+                  <p><strong>Example sentences:</strong></p>
+                  <ul>
+                    <li>The prototype passed initial tests. <em>However</em>, manufacturing costs remained high.</li>
+                    <li>The weather forecast predicted heavy rain; <em>nevertheless</em>, outdoor attendance stayed strong.</li>
+                    <li>Online courses offer schedule flexibility. <em>On the other hand</em>, they require strict self-discipline.</li>
+                    <li><em>Although</em> the sample size was small, the data revealed a clear pattern.</li>
+                    <li>Group A received printed notes, <em>whereas</em> Group B used interactive slides.</li>
+                    <li><em>Even though</em> he studied all week, the final question still surprised him.</li>
+                  </ul>
+                </div>
+                <p class="category-explanation">
+                  <strong>Explanation:</strong> Use <em>whereas</em> to compare two contrasting subjects side by side, and <em>on the other hand</em> to weigh two opposing sides of an issue.
+                </p>
+              </section>
+
+              <section class="category-detail-card" data-category-detail="cause-effect">
+                <h4>3. Cause and Effect</h4>
+                <p><strong>Function:</strong> Connects a cause or reason to its logical consequence or outcome.</p>
+                <p><strong>Examples:</strong> Therefore, Consequently, As a result, Thus, Because</p>
+                <div class="lesson-examples">
+                  <p><strong>Example sentences:</strong></p>
+                  <ul>
+                    <li>The lab equipment failed during calibration. <em>Therefore</em>, the experiment was postponed.</li>
+                    <li>Public transit fares dropped; <em>consequently</em>, daily ridership increased.</li>
+                    <li>Heavy rainfall flooded the main road. <em>As a result</em>, morning classes moved online.</li>
+                    <li>Participants slept fewer than five hours; <em>thus</em>, reaction times slowed noticeably.</li>
+                    <li>The team revised the questionnaire <em>because</em> several items were ambiguous.</li>
+                  </ul>
+                </div>
+                <p class="category-explanation">
+                  <strong>Explanation:</strong> <em>Because</em> introduces the cause inside a complex sentence, while <em>therefore</em>, <em>consequently</em>, <em>as a result</em>, and <em>thus</em> introduce the effect.
+                </p>
+              </section>
+
+              <section class="category-detail-card" data-category-detail="sequence">
+                <h4>4. Sequence and Order</h4>
+                <p><strong>Function:</strong> Shows chronological steps, experimental stages, or ranked arguments.</p>
+                <p><strong>Examples:</strong> First, Next, Then, Subsequently, Finally</p>
+                <div class="lesson-examples">
+                  <p><strong>Example sentences:</strong></p>
+                  <ul>
+                    <li><em>First</em>, define the research question clearly before collecting sources.</li>
+                    <li><em>Next</em>, organize your notes into thematic groups.</li>
+                    <li>Draft the body paragraphs, and <em>then</em> refine your introduction.</li>
+                    <li>The pilot study ran in May; <em>subsequently</em>, the revised survey launched campus-wide.</li>
+                    <li><em>Finally</em>, proofread every citation against the style guide.</li>
+                  </ul>
+                </div>
+                <p class="category-explanation">
+                  <strong>Explanation:</strong> Sequence markers keep multi-step methods and historical explanations easy to follow. <em>Subsequently</em> works well for formal academic timelines.
+                </p>
+              </section>
+
+              <section class="category-detail-card" data-category-detail="comparison">
+                <h4>5. Comparison and Similarity</h4>
+                <p><strong>Function:</strong> Demonstrates how two concepts, studies, or cases share similar traits or outcomes.</p>
+                <p><strong>Examples:</strong> Similarly, Likewise, In the same way</p>
+                <div class="lesson-examples">
+                  <p><strong>Example sentences:</strong></p>
+                  <ul>
+                    <li>Reading regularly expands vocabulary. <em>Similarly</em>, listening to lectures improves comprehension.</li>
+                    <li>First-year students need library orientation; <em>likewise</em>, transfer students benefit from campus tours.</li>
+                    <li>Musicians practice scales daily; <em>in the same way</em>, writers improve by drafting short paragraphs often.</li>
+                  </ul>
+                </div>
+                <p class="category-explanation">
+                  <strong>Explanation:</strong> Comparison transitions signal parallel logic so the reader recognizes why a second example reinforces the first.
+                </p>
+              </section>
+
+              <section class="category-detail-card" data-category-detail="example">
+                <h4>6. Example and Illustration</h4>
+                <p><strong>Function:</strong> Introduces concrete evidence, specific cases, or named instances that clarify a general claim.</p>
+                <p><strong>Examples:</strong> For example, For instance, Such as</p>
+                <div class="lesson-examples">
+                  <p><strong>Example sentences:</strong></p>
+                  <ul>
+                    <li>Active recall improves retention. <em>For example</em>, self-testing after a lecture helps lock in key terms.</li>
+                    <li>Several cities expanded bike lanes. <em>For instance</em>, Copenhagen added protected corridors along major avenues.</li>
+                    <li>Academic essays rely on transition adverbs <em>such as</em> however, therefore, and moreover.</li>
+                  </ul>
+                </div>
+                <p class="category-explanation">
+                  <strong>Explanation:</strong> <em>For example</em> and <em>for instance</em> commonly open a full sentence, whereas <em>such as</em> embeds examples directly inside a noun phrase.
+                </p>
+              </section>
+
+              <section class="category-detail-card" data-category-detail="emphasis">
+                <h4>7. Emphasis</h4>
+                <p><strong>Function:</strong> Reinforces a key claim, narrows attention to a standout detail, or confirms a point with stronger weight.</p>
+                <p><strong>Examples:</strong> Indeed, In fact, Particularly</p>
+                <div class="lesson-examples">
+                  <p><strong>Example sentences:</strong></p>
+                  <ul>
+                    <li>Peer feedback takes time; <em>indeed</em>, it often doubles the revision stage.</li>
+                    <li>Sleep does not merely rest the body; <em>in fact</em>, it actively consolidates new memories.</li>
+                    <li>Clear transitions are helpful across all disciplines, <em>particularly</em> in literature reviews.</li>
+                  </ul>
+                </div>
+                <p class="category-explanation">
+                  <strong>Explanation:</strong> <em>In fact</em> often sharpens or corrects a prior understatement, while <em>particularly</em> spotlights the most important subgroup.
+                </p>
+              </section>
+
+              <section class="category-detail-card" data-category-detail="conclusion">
+                <h4>8. Conclusion and Summary</h4>
+                <p><strong>Function:</strong> Signals the closing synthesis of an argument, paragraph, or full paper.</p>
+                <p><strong>Examples:</strong> In conclusion, To sum up, Overall</p>
+                <div class="lesson-examples">
+                  <p><strong>Example sentences:</strong></p>
+                  <ul>
+                    <li><em>In conclusion</em>, early feedback reduces major revisions later in the semester.</li>
+                    <li><em>To sum up</em>, both affordability and reliability shape student housing choices.</li>
+                    <li><em>Overall</em>, the intervention produced steady gains across all three test groups.</li>
+                  </ul>
+                </div>
+                <p class="category-explanation">
+                  <strong>Explanation:</strong> Use summary transitions sparingly at the close of an essay or major section, and avoid repeating word-for-word claims from the introduction.
+                </p>
+              </section>
+
+              <section class="category-detail-card" data-category-detail="purpose">
+                <h4>9. Purpose</h4>
+                <p><strong>Function:</strong> Explains the intended goal or reason behind taking a specific action.</p>
+                <p><strong>Examples:</strong> In order to, So that, For the purpose of</p>
+                <div class="lesson-examples">
+                  <p><strong>Example sentences:</strong></p>
+                  <ul>
+                    <li>Researchers anonymized responses <em>in order to</em> protect participant privacy.</li>
+                    <li>The syllabus lists weekly deadlines <em>so that</em> students can plan ahead.</li>
+                    <li>The committee met <em>for the purpose of</em> updating lab safety standards.</li>
+                  </ul>
+                </div>
+                <p class="category-explanation">
+                  <strong>Explanation:</strong> <em>In order to</em> is followed by a base verb, whereas <em>so that</em> is followed by a full subject-and-verb clause.
+                </p>
+              </section>
+
+              <section class="category-detail-card" data-category-detail="concession">
+                <h4>10. Concession</h4>
+                <p><strong>Function:</strong> Acknowledges an opposing fact or limitation while showing that the main claim still holds true.</p>
+                <p><strong>Examples:</strong> Although, Even though, Despite</p>
+                <div class="lesson-examples">
+                  <p><strong>Example sentences:</strong></p>
+                  <ul>
+                    <li><em>Although</em> tuition fees increased, scholarship applications grew at a faster rate.</li>
+                    <li><em>Even though</em> the dataset contained noise, the main correlation remained statistically significant.</li>
+                    <li><em>Despite</em> tight deadlines, the editorial team verified every source.</li>
+                  </ul>
+                </div>
+                <p class="category-explanation">
+                  <strong>Explanation:</strong> Notice the grammar split: <em>although</em> and <em>even though</em> require a full clause (subject + verb), while <em>despite</em> takes a noun phrase or <em>-ing</em> form.
+                </p>
+              </section>
+            </div>
+
+            <details class="lesson-details">
+              <summary>Expand note: Contrast versus Concession</summary>
+              <div class="details-body">
+                <p>
+                  Pure contrast places two different facts side by side (e.g., <em>whereas</em>). Concession admits a point that seems to argue against your thesis (e.g., <em>although</em> or <em>despite</em>), then demonstrates why your thesis still stands.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <footer class="lesson-controls">
+            <button type="button" class="btn btn-complete" data-complete-lesson="lesson-categories" aria-pressed="false">
+              Mark Lesson Complete
+            </button>
+            <div class="lesson-nav-actions">
+              <button type="button" class="btn btn-secondary" data-prev-lesson="lesson-introduction">
+                Previous Lesson
+              </button>
+              <button type="button" class="btn btn-primary" data-next-lesson="lesson-usage">
+                Next Lesson: How to Use Linking Words
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Lesson 3 -->
+        <article id="lesson-usage" class="lesson-panel" data-lesson-panel="lesson-usage" aria-labelledby="lesson-3-title">
+          <header class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 3 of 6</p>
+              <h3 id="lesson-3-title">How to Use Linking Words</h3>
+            </div>
+            <span class="lesson-completion-badge" data-lesson-badge="lesson-usage">Not started</span>
+          </header>
+
+          <div class="lesson-content">
+            <section class="lesson-block">
+              <h4>1. Connecting Separate Sentences</h4>
+              <p>
+                Conjunctive adverbs such as <em>however</em>, <em>therefore</em>, <em>moreover</em>, and <em>meanwhile</em> connect two grammatically complete sentences.
+                They clarify how Sentence B responds to Sentence A without merging the clauses grammatically.
+              </p>
+              <div class="lesson-examples">
+                <p><strong>Example:</strong> Many freshmen underestimate reading volume. <em>Consequently</em>, time management workshops fill quickly during orientation.</p>
+              </div>
+            </section>
+
+            <section class="lesson-block">
+              <h4>2. Connecting Compound Sentences</h4>
+              <p>
+                A compound sentence joins two independent clauses of equal weight. You can build one either with a comma plus a coordinating conjunction
+                (<em>for, and, nor, but, or, yet, so</em>) or with a semicolon plus a transition adverb and a comma.
+              </p>
+              <div class="lesson-examples">
+                <ul>
+                  <li><strong>Coordinating conjunction:</strong> The lecture ended early, <em>so</em> the group stayed to review notes.</li>
+                  <li><strong>Semicolon + transition adverb:</strong> The lecture ended early; <em>therefore</em>, the group stayed to review notes.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="lesson-block">
+              <h4>3. Connecting Complex Sentences</h4>
+              <p>
+                A complex sentence pairs one independent clause with a dependent clause introduced by a subordinating conjunction such as
+                <em>although</em>, <em>because</em>, <em>since</em>, <em>whereas</em>, or <em>so that</em>. The subordinator shows which idea frames or qualifies the main clause.
+              </p>
+              <div class="lesson-examples">
+                <ul>
+                  <li><em>Because</em> the archive was closed for renovation, students consulted digitized records.</li>
+                  <li>Students consulted digitized records <em>because</em> the archive was closed for renovation.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="lesson-block">
+              <h4>4. Connecting Academic Paragraphs</h4>
+              <p>
+                Between paragraphs, a linking word works best when paired with a brief echo of the previous topic.
+                Rather than starting a new paragraph with an isolated <em>Furthermore,</em> try tying the transition directly into your topic sentence.
+              </p>
+              <div class="lesson-examples">
+                <p><strong>Paragraph bridge example:</strong> <em>In addition to lowering commuter traffic</em>, expanded campus shuttle routes also improve evening safety for lab students.</p>
+              </div>
+            </section>
+
+            <details class="lesson-details">
+              <summary>Expand note: Choosing front versus mid-sentence placement</summary>
+              <div class="details-body">
+                <p>
+                  Placing a transition at the very start of a sentence gives strong emphasis to the turn in logic.
+                  Moving <em>however</em> or <em>therefore</em> after the subject (e.g., <em>The results, however, varied by region.</em>) produces smoother rhythm when you have already used several sentence-initial transitions nearby.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <footer class="lesson-controls">
+            <button type="button" class="btn btn-complete" data-complete-lesson="lesson-usage" aria-pressed="false">
+              Mark Lesson Complete
+            </button>
+            <div class="lesson-nav-actions">
+              <button type="button" class="btn btn-secondary" data-prev-lesson="lesson-categories">
+                Previous Lesson
+              </button>
+              <button type="button" class="btn btn-primary" data-next-lesson="lesson-grammar">
+                Next Lesson: Punctuation and Grammar
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Lesson 4 -->
+        <article id="lesson-grammar" class="lesson-panel" data-lesson-panel="lesson-grammar" aria-labelledby="lesson-4-title">
+          <header class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 4 of 6</p>
+              <h3 id="lesson-4-title">Punctuation and Grammar</h3>
+            </div>
+            <span class="lesson-completion-badge" data-lesson-badge="lesson-grammar">Not started</span>
+          </header>
+
+          <div class="lesson-content">
+            <section class="lesson-block">
+              <h4>Comma Usage</h4>
+              <ul class="lesson-list">
+                <li><strong>Introductory transition:</strong> Follow an introductory transition word or phrase with a comma (<em>However, the trend reversed.</em>).</li>
+                <li><strong>Mid-sentence interruption:</strong> Surround an internal transition adverb with a pair of commas (<em>The budget, therefore, required approval.</em>).</li>
+                <li><strong>Dependent clause first:</strong> Place a comma after a leading subordinate clause (<em>Although rain fell, the match continued.</em>). When the subordinate clause comes second, no comma is usually needed (<em>The match continued although rain fell.</em>).</li>
+              </ul>
+            </section>
+
+            <section class="lesson-block">
+              <h4>Semicolon Usage</h4>
+              <p>
+                Transition adverbs such as <em>however</em>, <em>moreover</em>, <em>therefore</em>, and <em>consequently</em> cannot join two full clauses with only a comma.
+                When keeping both clauses in one sentence, place a <strong>semicolon before</strong> the transition adverb and a <strong>comma after</strong> it.
+              </p>
+              <div class="lesson-examples">
+                <p><strong>Example:</strong> Tuition support expanded; <em>consequently</em>, first-generation graduation rates climbed.</p>
+              </div>
+            </section>
+
+            <section class="lesson-block">
+              <h4>Sentence Placement Options</h4>
+              <ul class="lesson-list">
+                <li><strong>Initial position:</strong> <em>Nevertheless, the committee approved the proposal.</em></li>
+                <li><strong>Medial position:</strong> <em>The committee, nevertheless, approved the proposal.</em></li>
+                <li><strong>Final position:</strong> <em>The committee approved the proposal, nevertheless.</em></li>
+              </ul>
+            </section>
+
+            <section class="lesson-block">
+              <h4>Conjunctions Versus Transition Adverbs</h4>
+              <p>
+                Coordinating conjunctions (<em>but, so, yet</em>) and subordinating conjunctions (<em>although, because, whereas</em>) are grammatical clause linkers.
+                Transition adverbs (<em>however, therefore, moreover</em>) modify meaning without acting as grammatical glue between clauses.
+              </p>
+              <div class="lesson-examples">
+                <ul>
+                  <li><strong>Conjunction (comma works):</strong> The dataset was noisy, <em>but</em> the pattern stayed clear.</li>
+                  <li><strong>Transition adverb (needs period or semicolon):</strong> The dataset was noisy; <em>however</em>, the pattern stayed clear.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="lesson-block">
+              <h4>Common Grammatical Mistakes</h4>
+              <div class="lesson-examples">
+                <ul>
+                  <li><strong>Comma splice:</strong> <em>Incorrect:</em> We tested three models, however none passed. &rarr; <em>Correct:</em> We tested three models; however, none passed.</li>
+                  <li><strong>Preposition vs. conjunction:</strong> <em>Incorrect:</em> Despite it was late, we kept revising. &rarr; <em>Correct:</em> Although it was late, we kept revising. (Or: Despite the late hour, we kept revising.)</li>
+                </ul>
+              </div>
+            </section>
+
+            <details class="lesson-details">
+              <summary>Expand note: Quick punctuation check for transition adverbs</summary>
+              <div class="details-body">
+                <p>
+                  Check the words on both sides of <em>however</em> or <em>therefore</em>. If both sides can stand alone as complete sentences,
+                  never separate them with only a comma: use a period before the transition or a semicolon before it.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <footer class="lesson-controls">
+            <button type="button" class="btn btn-complete" data-complete-lesson="lesson-grammar" aria-pressed="false">
+              Mark Lesson Complete
+            </button>
+            <div class="lesson-nav-actions">
+              <button type="button" class="btn btn-secondary" data-prev-lesson="lesson-usage">
+                Previous Lesson
+              </button>
+              <button type="button" class="btn btn-primary" data-next-lesson="lesson-academic-writing">
+                Next Lesson: Linking Words in Academic Writing
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Lesson 5 -->
+        <article id="lesson-academic-writing" class="lesson-panel" data-lesson-panel="lesson-academic-writing" aria-labelledby="lesson-5-title">
+          <header class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 5 of 6</p>
+              <h3 id="lesson-5-title">Linking Words in Academic Writing</h3>
+            </div>
+            <span class="lesson-completion-badge" data-lesson-badge="lesson-academic-writing">Not started</span>
+          </header>
+
+          <div class="lesson-content">
+            <section class="lesson-block">
+              <h4>Cohesion and Coherence</h4>
+              <p>
+                <strong>Cohesion</strong> refers to the visible grammatical and lexical ties that connect neighboring sentences, including transition words, pronouns, and repeated key nouns.
+                <strong>Coherence</strong> refers to how well the overall ideas make sense together as a clear, logical progression from start to finish.
+                Linking words strengthen cohesion, which in turn makes coherent reasoning immediately visible to your reader.
+              </p>
+            </section>
+
+            <section class="lesson-block">
+              <h4>Connecting Arguments, Organizing Ideas, and Paragraph Flow</h4>
+              <ul class="lesson-list">
+                <li><strong>Connecting arguments:</strong> Pair evidence with claims using <em>for instance</em> and <em>consequently</em>, and weigh counterclaims fairly with <em>although</em> or <em>nevertheless</em>.</li>
+                <li><strong>Organizing ideas:</strong> Signal structure with understated markers (<em>First</em>, <em>In contrast</em>, <em>Overall</em>) rather than forcing every sentence to start with a heavy adverb.</li>
+                <li><strong>Paragraph flow:</strong> Balance explicit transitions with clear noun references ("this finding", "such delays") so prose flows naturally without mechanical repetition.</li>
+              </ul>
+            </section>
+
+            <div class="lesson-examples before-after-comparison">
+              <h4>Before and After Paragraph Example</h4>
+              <div class="comparison-pair">
+                <div class="comparison-box comparison-before">
+                  <h5>Before: Disconnected Sentences</h5>
+                  <p>
+                    Remote internships give university students access to international companies. Students save money on daily commuting.
+                    Many interns struggle with time-zone differences. They miss spontaneous feedback from senior mentors.
+                    Universities can offer structured check-in workshops. Students gain global work experience without falling behind.
+                  </p>
+                </div>
+                <div class="comparison-box comparison-after">
+                  <h5>After: Cohesive Academic Paragraph</h5>
+                  <p>
+                    Remote internships give university students access to international companies; <em>furthermore</em>, participants save significantly on daily commuting.
+                    <em>However</em>, many interns struggle with time-zone differences <em>and</em> miss spontaneous feedback from senior mentors.
+                    <em>To address these challenges</em>, universities can offer structured check-in workshops.
+                    <em>As a result</em>, students gain global work experience without falling behind in professional guidance.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <details class="lesson-details">
+              <summary>Expand note: Why each transition was added in the revision</summary>
+              <div class="details-body">
+                <p>
+                  <em>Furthermore</em> groups the two benefits together; <em>however</em> signals the pivot to drawbacks;
+                  <em>to address these challenges</em> frames the solution; and <em>as a result</em> closes the paragraph by linking that solution to the final benefit.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <footer class="lesson-controls">
+            <button type="button" class="btn btn-complete" data-complete-lesson="lesson-academic-writing" aria-pressed="false">
+              Mark Lesson Complete
+            </button>
+            <div class="lesson-nav-actions">
+              <button type="button" class="btn btn-secondary" data-prev-lesson="lesson-grammar">
+                Previous Lesson
+              </button>
+              <button type="button" class="btn btn-primary" data-next-lesson="lesson-mistakes">
+                Next Lesson: Common Mistakes
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Lesson 6 -->
+        <article id="lesson-mistakes" class="lesson-panel" data-lesson-panel="lesson-mistakes" aria-labelledby="lesson-6-title">
+          <header class="lesson-header">
+            <div>
+              <p class="lesson-kicker">Lesson 6 of 6</p>
+              <h3 id="lesson-6-title">Common Mistakes</h3>
+            </div>
+            <span class="lesson-completion-badge" data-lesson-badge="lesson-mistakes">Not started</span>
+          </header>
+
+          <div class="lesson-content">
+            <p class="lesson-intro">
+              Review these seven frequent transition mistakes and compare each faulty sentence with its corrected form.
+            </p>
+
+            <div class="mistakes-list">
+              <article class="mistake-card">
+                <h4>1. Incorrect "However" Usage (Comma Splice)</h4>
+                <p><strong>Incorrect:</strong> The textbook was clear, <em>however</em>, the exercises felt too brief.</p>
+                <p><strong>Corrected:</strong> The textbook was clear; <em>however</em>, the exercises felt too brief.</p>
+              </article>
+
+              <article class="mistake-card">
+                <h4>2. Incorrect "Therefore" Usage</h4>
+                <p><strong>Incorrect:</strong> Many students attended the workshop, <em>therefore</em>, the slides were uploaded early.</p>
+                <p><strong>Corrected:</strong> Because the slides were uploaded early, many students prepared questions before the workshop. (Or fix both punctuation and cause-effect logic: The slides were uploaded early; <em>therefore</em>, students prepared questions in advance.)</p>
+              </article>
+
+              <article class="mistake-card">
+                <h4>3. "Although" Versus "However" (Double Connector)</h4>
+                <p><strong>Incorrect:</strong> <em>Although</em> the lab closed at five, <em>however</em>, the team finished testing.</p>
+                <p><strong>Corrected:</strong> <em>Although</em> the lab closed at five, the team finished testing.</p>
+              </article>
+
+              <article class="mistake-card">
+                <h4>4. "Because" Versus "Therefore" (Double Connector)</h4>
+                <p><strong>Incorrect:</strong> <em>Because</em> the server overloaded, <em>therefore</em> the submission window extended.</p>
+                <p><strong>Corrected:</strong> <em>Because</em> the server overloaded, the submission window extended. (Or: The server overloaded; <em>therefore</em>, the submission window extended.)</p>
+              </article>
+
+              <article class="mistake-card">
+                <h4>5. "Despite" Versus "Although" (Wrong Phrase Structure)</h4>
+                <p><strong>Incorrect:</strong> <em>Despite of</em> the survey was optional, 80 students responded.</p>
+                <p><strong>Corrected:</strong> <em>Despite</em> the optional nature of the survey, 80 students responded. (Or: <em>Although</em> the survey was optional, 80 students responded.)</p>
+              </article>
+
+              <article class="mistake-card">
+                <h4>6. Incorrect Punctuation Around Transitions</h4>
+                <p><strong>Incorrect:</strong> The team <em>moreover</em> published the raw dataset online.</p>
+                <p><strong>Corrected:</strong> The team, <em>moreover</em>, published the raw dataset online.</p>
+              </article>
+
+              <article class="mistake-card">
+                <h4>7. Overusing Linking Words</h4>
+                <p><strong>Incorrect:</strong> <em>First</em>, sleep affects focus. <em>Moreover</em>, tired students read slowly. <em>Therefore</em>, errors rise. <em>Additionally</em>, mood drops. <em>Consequently</em>, grades suffer.</p>
+                <p><strong>Corrected:</strong> Sleep directly affects focus. Tired students often read more slowly and make avoidable errors; <em>consequently</em>, both mood and exam performance can suffer.</p>
+              </article>
+            </div>
+
+            <details class="lesson-details">
+              <summary>Expand note: Self-edit checklist before submitting an essay</summary>
+              <div class="details-body">
+                <ol>
+                  <li>Verify that no single sentence pairs <em>although/but</em> or <em>because/therefore</em> together.</li>
+                  <li>Check every <em>however</em> and <em>therefore</em> for a period or semicolon when joining two independent clauses.</li>
+                  <li>Remove unnecessary sentence-initial transitions if two consecutive sentences already connect clearly through subject nouns or pronouns.</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <footer class="lesson-controls">
+            <button type="button" class="btn btn-complete" data-complete-lesson="lesson-mistakes" aria-pressed="false">
+              Mark Lesson Complete
+            </button>
+            <div class="lesson-nav-actions">
+              <button type="button" class="btn btn-secondary" data-prev-lesson="lesson-academic-writing">
+                Previous Lesson
+              </button>
+              <button type="button" class="btn btn-primary" data-nav="games" data-action="navigate">
+                Practice in Games
+              </button>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Games hub, five interactive mini-game interfaces, and integrated final quiz -->
+    <section id="games" class="page-section" aria-labelledby="games-section-heading">
+      <div id="games-hub" class="games-hub">
+        <header class="section-header games-header">
+          <div>
+            <h2 id="games-section-heading">Interactive Games and Final Quiz</h2>
+            <p class="section-subtitle">
+              Apply what you learned across five targeted mini-games and a 20-question final mastery quiz.
+            </p>
+          </div>
+        </header>
+
+        <section id="games-progress-summary" class="games-progress-summary" aria-labelledby="games-progress-heading">
+          <div class="games-progress-top">
+            <h3 id="games-progress-heading">Games Progress Summary</h3>
+            <p class="games-progress-stats">
+              <span>Completed Games: <strong id="games-hub-completed-count">0 / 5</strong></span>
+              <span>Completed Levels: <strong id="completed-levels">0 / 15</strong></span>
+            </p>
+          </div>
+
+          <p id="games-progress-status" class="state-message state-empty" role="status" aria-live="polite">
+            No game scores saved yet. Select any game below to begin Level 1.
+          </p>
+          <p id="games-progress-error" class="state-message state-error" role="alert" hidden>
+            Unable to restore previous game scores. Scores shown start from zero.
+          </p>
+
+          <ul id="game-score-summaries" class="game-score-summary-list">
+            <li>Word Matcher: <span id="summary-word-matcher-score" data-game-summary="word-matcher">Not played (0/3 levels)</span></li>
+            <li>Fill the Gap: <span id="summary-fill-gap-score" data-game-summary="fill-gap">Not played (0/3 levels)</span></li>
+            <li>Sentence Builder: <span id="summary-sentence-builder-score" data-game-summary="sentence-builder">Not played (0/3 levels)</span></li>
+            <li>Grammar Detective: <span id="summary-grammar-detective-score" data-game-summary="grammar-detective">Not played (0/3 levels)</span></li>
+            <li>Connector Challenge: <span id="summary-connector-challenge-score" data-game-summary="connector-challenge">Not played (0/3 levels)</span></li>
+            <li>Final Quiz: <span id="summary-quiz-score" data-game-summary="final-quiz">Not attempted (0 / 20)</span></li>
+          </ul>
+        </section>
+
+        <div class="games-hub-grid">
+          <article class="game-card" data-game-card="game-word-matcher">
+            <div class="game-card-header">
+              <span class="game-icon-placeholder" data-icon="word-matcher" aria-hidden="true">
+                <svg class="card-logo" aria-hidden="true"><use href="#icon-match"></use></svg>
+              </span>
+              <h3>Word Matcher</h3>
+            </div>
+            <p class="game-card-description">
+              Pair each linking word with its grammatical or logical category across three progressive rounds.
+            </p>
+            <p class="game-card-meta">
+              <span class="game-levels-badge">3 Levels</span>
+              <span class="game-score-preview">Best score: <strong id="card-score-word-matcher">0</strong> | Progress: <strong id="card-progress-word-matcher">0 / 3</strong></span>
+            </p>
+            <button type="button" class="btn btn-primary" data-launch-game="game-word-matcher">
+              Play Word Matcher
+            </button>
+          </article>
+
+          <article class="game-card" data-game-card="game-fill-gap">
+            <div class="game-card-header">
+              <span class="game-icon-placeholder" data-icon="fill-gap" aria-hidden="true">
+                <svg class="card-logo" aria-hidden="true"><use href="#icon-gap"></use></svg>
+              </span>
+              <h3>Fill the Gap</h3>
+            </div>
+            <p class="game-card-description">
+              Read incomplete sentences and choose the transition word that fits both meaning and clause structure.
+            </p>
+            <p class="game-card-meta">
+              <span class="game-levels-badge">3 Levels</span>
+              <span class="game-score-preview">Best score: <strong id="card-score-fill-gap">0</strong> | Progress: <strong id="card-progress-fill-gap">0 / 3</strong></span>
+            </p>
+            <button type="button" class="btn btn-primary" data-launch-game="game-fill-gap">
+              Play Fill the Gap
+            </button>
+          </article>
+
+          <article class="game-card" data-game-card="game-sentence-builder">
+            <div class="game-card-header">
+              <span class="game-icon-placeholder" data-icon="sentence-builder" aria-hidden="true">
+                <svg class="card-logo" aria-hidden="true"><use href="#icon-order"></use></svg>
+              </span>
+              <h3>Sentence Builder</h3>
+            </div>
+            <p class="game-card-description">
+              Arrange mixed sentence fragments into well-punctuated complex and compound sentences.
+            </p>
+            <p class="game-card-meta">
+              <span class="game-levels-badge">3 Levels</span>
+              <span class="game-score-preview">Best score: <strong id="card-score-sentence-builder">0</strong> | Progress: <strong id="card-progress-sentence-builder">0 / 3</strong></span>
+            </p>
+            <button type="button" class="btn btn-primary" data-launch-game="game-sentence-builder">
+              Play Sentence Builder
+            </button>
+          </article>
+
+          <article class="game-card" data-game-card="game-grammar-detective">
+            <div class="game-card-header">
+              <span class="game-icon-placeholder" data-icon="grammar-detective" aria-hidden="true">
+                <svg class="card-logo" aria-hidden="true"><use href="#icon-check"></use></svg>
+              </span>
+              <h3>Grammar Detective</h3>
+            </div>
+            <p class="game-card-description">
+              Spot comma splices, double connectors, and misused linking words, then select the accurate fix.
+            </p>
+            <p class="game-card-meta">
+              <span class="game-levels-badge">3 Levels</span>
+              <span class="game-score-preview">Best score: <strong id="card-score-grammar-detective">0</strong> | Progress: <strong id="card-progress-grammar-detective">0 / 3</strong></span>
+            </p>
+            <button type="button" class="btn btn-primary" data-launch-game="game-grammar-detective">
+              Play Grammar Detective
+            </button>
+          </article>
+
+          <article class="game-card" data-game-card="game-connector-challenge">
+            <div class="game-card-header">
+              <span class="game-icon-placeholder" data-icon="connector-challenge" aria-hidden="true">
+                <svg class="card-logo" aria-hidden="true"><use href="#icon-timer"></use></svg>
+              </span>
+              <h3>Connector Challenge</h3>
+            </div>
+            <p class="game-card-description">
+              Complete timed paragraph challenges by selecting accurate academic connectors before time expires.
+            </p>
+            <p class="game-card-meta">
+              <span class="game-levels-badge">3 Levels</span>
+              <span class="game-score-preview">Best score: <strong id="card-score-connector-challenge">0</strong> | Progress: <strong id="card-progress-connector-challenge">0 / 3</strong></span>
+            </p>
+            <button type="button" class="btn btn-primary" data-launch-game="game-connector-challenge">
+              Play Connector Challenge
+            </button>
+          </article>
+
+          <article id="final-quiz-card" class="quiz-hub-card" data-game-card="final-quiz">
+            <div class="game-card-header">
+              <span class="game-icon-placeholder" data-icon="final-quiz" aria-hidden="true">
+                <svg class="card-logo" aria-hidden="true"><use href="#icon-quiz"></use></svg>
+              </span>
+              <h3>Final Mastery Quiz</h3>
+            </div>
+            <p class="game-card-description">
+              Complete a comprehensive 20-question assessment covering all transition categories, grammar rules, and academic writing scenarios.
+            </p>
+            <p class="game-card-meta">
+              <span id="card-questions-count" class="game-levels-badge">20 Questions</span>
+              <span class="game-score-preview">Latest score: <strong id="card-score-final-quiz">Not attempted</strong></span>
+            </p>
+            <button type="button" id="start-quiz-btn" class="btn btn-primary" data-launch-quiz="quiz-interface">
+              Start Quiz
+            </button>
+          </article>
+        </div>
+      </div>
+
+      <!-- Game 1: Word Matcher -->
+      <article id="game-word-matcher" class="game-interface is-hidden" data-game-panel="word-matcher" aria-labelledby="word-matcher-title" hidden>
+        <header class="game-interface-header">
+          <div>
+            <h3 id="word-matcher-title">Game 1: Word Matcher</h3>
+            <p id="word-matcher-instructions" class="game-instructions">
+              Drag a linking word onto its matching function card, or click one word and then click its function to match pairs on desktop or mobile.
+            </p>
+          </div>
+          <div class="game-hud" aria-label="Word Matcher status">
+            <p>Score: <strong id="word-matcher-score">0</strong></p>
+            <p>Matched: <strong id="word-matcher-progress">0 / 0</strong></p>
+          </div>
+        </header>
+
+        <div class="level-selector" role="group" aria-label="Word Matcher level selection">
+          <button type="button" class="level-btn active" data-game="word-matcher" data-level="1" aria-pressed="true">Level 1</button>
+          <button type="button" class="level-btn" data-game="word-matcher" data-level="2" aria-pressed="false">Level 2</button>
+          <button type="button" class="level-btn" data-game="word-matcher" data-level="3" aria-pressed="false">Level 3</button>
+        </div>
+
+        <p id="word-matcher-loading" class="state-message state-loading" hidden>Loading matching pairs...</p>
+        <p id="word-matcher-error" class="state-message state-error" role="alert" hidden>Could not load Word Matcher data. Try restarting the level.</p>
+
+        <div id="word-matcher-board" class="matching-board" data-interaction-mode="drag-and-click">
+          <div class="matching-column-wrapper">
+            <h4>Linking Words</h4>
+            <div id="word-matcher-words" class="matching-column" role="group" aria-label="Linking word cards">
+              <button type="button" class="match-card word-card" draggable="true" data-word-id="however" data-match-key="contrast" aria-pressed="false">
+                However
+              </button>
+              <button type="button" class="match-card word-card" draggable="true" data-word-id="therefore" data-match-key="cause-effect" aria-pressed="false">
+                Therefore
+              </button>
+              <button type="button" class="match-card word-card" draggable="true" data-word-id="moreover" data-match-key="addition" aria-pressed="false">
+                Moreover
+              </button>
+            </div>
+          </div>
+
+          <div class="matching-column-wrapper">
+            <h4>Functions</h4>
+            <div id="word-matcher-functions" class="matching-column" role="group" aria-label="Function matching cards">
+              <button type="button" class="match-card function-card" data-drop-zone="true" data-function-id="addition" data-match-key="addition" aria-pressed="false">
+                Addition
+              </button>
+              <button type="button" class="match-card function-card" data-drop-zone="true" data-function-id="contrast" data-match-key="contrast" aria-pressed="false">
+                Contrast
+              </button>
+              <button type="button" class="match-card function-card" data-drop-zone="true" data-function-id="cause-effect" data-match-key="cause-effect" aria-pressed="false">
+                Cause and Effect
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="word-matcher-feedback" class="game-feedback" role="status" aria-live="polite">
+          Select or drag a linking word card to begin matching.
+        </div>
+
+        <footer class="game-controls">
+          <button type="button" id="word-matcher-restart" class="btn btn-secondary" data-game="word-matcher" data-game-action="restart">
+            Restart
+          </button>
+          <button type="button" id="word-matcher-next-level" class="btn btn-primary" data-game="word-matcher" data-game-action="next-level" hidden>
+            Next Level
+          </button>
+          <button type="button" id="word-matcher-exit" class="btn btn-secondary" data-game="word-matcher" data-game-action="exit">
+            Exit Game
+          </button>
+        </footer>
+      </article>
+
+      <!-- Game 2: Fill the Gap -->
+      <article id="game-fill-gap" class="game-interface is-hidden" data-game-panel="fill-gap" aria-labelledby="fill-gap-title" hidden>
+        <header class="game-interface-header">
+          <div>
+            <h3 id="fill-gap-title">Game 2: Fill the Gap</h3>
+            <p id="fill-gap-instructions" class="game-instructions">
+              Read each sentence carefully and choose the linking word that completes the meaning and grammar accurately.
+            </p>
+          </div>
+          <div class="game-hud" aria-label="Fill the Gap status">
+            <p>Score: <strong id="fill-gap-score">0</strong></p>
+            <p>Question: <strong id="fill-gap-progress">1 / 5</strong></p>
+          </div>
+        </header>
+
+        <div class="level-selector" role="group" aria-label="Fill the Gap level selection">
+          <button type="button" class="level-btn active" data-game="fill-gap" data-level="1" aria-pressed="true">Level 1</button>
+          <button type="button" class="level-btn" data-game="fill-gap" data-level="2" aria-pressed="false">Level 2</button>
+          <button type="button" class="level-btn" data-game="fill-gap" data-level="3" aria-pressed="false">Level 3</button>
+        </div>
+
+        <p id="fill-gap-loading" class="state-message state-loading" hidden>Loading question...</p>
+        <p id="fill-gap-error" class="state-message state-error" role="alert" hidden>Could not load Fill the Gap items.</p>
+
+        <div id="fill-gap-question-container" class="question-container">
+          <div id="fill-gap-sentence-container" class="sentence-display-box">
+            <p id="fill-gap-sentence" data-question-sentence>
+              The campus library extended its hours; <span id="fill-gap-blank" class="gap-slot" aria-label="blank">[ ____ ]</span>, more students studied there at night.
+            </p>
+          </div>
+
+          <div id="fill-gap-choices" class="choices-grid" role="group" aria-label="Answer choices">
+            <button type="button" class="choice-btn" data-game="fill-gap" data-choice-index="0">consequently</button>
+            <button type="button" class="choice-btn" data-game="fill-gap" data-choice-index="1">although</button>
+            <button type="button" class="choice-btn" data-game="fill-gap" data-choice-index="2">despite</button>
+            <button type="button" class="choice-btn" data-game="fill-gap" data-choice-index="3">whereas</button>
+          </div>
+        </div>
+
+        <div id="fill-gap-feedback" class="game-feedback" role="status" aria-live="polite">
+          Choose one linking word above to answer.
+        </div>
+
+        <footer class="game-controls">
+          <button type="button" id="fill-gap-restart" class="btn btn-secondary" data-game="fill-gap" data-game-action="restart">
+            Restart
+          </button>
+          <button type="button" id="fill-gap-next-question" class="btn btn-primary" data-game="fill-gap" data-game-action="next-question" hidden>
+            Next Question
+          </button>
+          <button type="button" id="fill-gap-next-level" class="btn btn-primary" data-game="fill-gap" data-game-action="next-level" hidden>
+            Next Level
+          </button>
+          <button type="button" id="fill-gap-exit" class="btn btn-secondary" data-game="fill-gap" data-game-action="exit">
+            Exit Game
+          </button>
+        </footer>
+      </article>
+
+      <!-- Game 3: Sentence Builder -->
+      <article id="game-sentence-builder" class="game-interface is-hidden" data-game-panel="sentence-builder" aria-labelledby="sentence-builder-title" hidden>
+        <header class="game-interface-header">
+          <div>
+            <h3 id="sentence-builder-title">Game 3: Sentence Builder</h3>
+            <p id="sentence-builder-instructions" class="game-instructions">
+              Drag fragments into the arrangement zone or click each fragment in order to build a grammatically sound sentence.
+            </p>
+          </div>
+          <div class="game-hud" aria-label="Sentence Builder status">
+            <p>Score: <strong id="sentence-builder-score">0</strong></p>
+            <p>Progress: <strong id="sentence-builder-progress">1 / 5</strong></p>
+          </div>
+        </header>
+
+        <div class="level-selector" role="group" aria-label="Sentence Builder level selection">
+          <button type="button" class="level-btn active" data-game="sentence-builder" data-level="1" aria-pressed="true">Level 1</button>
+          <button type="button" class="level-btn" data-game="sentence-builder" data-level="2" aria-pressed="false">Level 2</button>
+          <button type="button" class="level-btn" data-game="sentence-builder" data-level="3" aria-pressed="false">Level 3</button>
+        </div>
+
+        <p id="sentence-builder-loading" class="state-message state-loading" hidden>Loading sentence fragments...</p>
+        <p id="sentence-builder-error" class="state-message state-error" role="alert" hidden>Could not load Sentence Builder data.</p>
+
+        <div class="sentence-builder-workspace" data-interaction-mode="drag-and-click">
+          <div class="arrangement-wrapper">
+            <h4>Your Sentence</h4>
+            <div id="sentence-builder-answer-zone" class="arrangement-zone" data-drop-zone="true" aria-label="Answer arrangement area">
+              <p id="sentence-builder-empty-state" class="zone-placeholder">
+                Select or drag fragments below to arrange your sentence here.
+              </p>
+            </div>
+          </div>
+
+          <div class="fragments-wrapper">
+            <h4>Available Fragments</h4>
+            <div id="sentence-builder-fragments" class="fragments-pool" role="group" aria-label="Sentence fragments">
+              <button type="button" class="fragment-chip" draggable="true" data-fragment-id="frag-1">Although</button>
+              <button type="button" class="fragment-chip" draggable="true" data-fragment-id="frag-2">the deadline was tight,</button>
+              <button type="button" class="fragment-chip" draggable="true" data-fragment-id="frag-3">every group submitted</button>
+              <button type="button" class="fragment-chip" draggable="true" data-fragment-id="frag-4">a complete report.</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="builder-action-bar">
+          <button type="button" id="sentence-builder-hint" class="btn btn-secondary" data-game="sentence-builder" data-game-action="hint">
+            Show Hint
+          </button>
+          <button type="button" id="sentence-builder-check" class="btn btn-primary" data-game="sentence-builder" data-game-action="check">
+            Check Answer
+          </button>
+        </div>
+
+        <p id="sentence-builder-hint-text" class="hint-box" hidden></p>
+        <div id="sentence-builder-feedback" class="game-feedback" role="status" aria-live="polite">
+          Arrange all fragments and select Check Answer.
+        </div>
+
+        <footer class="game-controls">
+          <button type="button" id="sentence-builder-restart" class="btn btn-secondary" data-game="sentence-builder" data-game-action="restart">
+            Restart
+          </button>
+          <button type="button" id="sentence-builder-next-question" class="btn btn-primary" data-game="sentence-builder" data-game-action="next-question" hidden>
+            Next Question
+          </button>
+          <button type="button" id="sentence-builder-next-level" class="btn btn-primary" data-game="sentence-builder" data-game-action="next-level" hidden>
+            Next Level
+          </button>
+          <button type="button" id="sentence-builder-exit" class="btn btn-secondary" data-game="sentence-builder" data-game-action="exit">
+            Exit Game
+          </button>
+        </footer>
+      </article>
+
+      <!-- Game 4: Grammar Detective -->
+      <article id="game-grammar-detective" class="game-interface is-hidden" data-game-panel="grammar-detective" aria-labelledby="grammar-detective-title" hidden>
+        <header class="game-interface-header">
+          <div>
+            <h3 id="grammar-detective-title">Game 4: Grammar Detective</h3>
+            <p id="grammar-detective-instructions" class="game-instructions">
+              Inspect the sentence for connector errors or faulty punctuation, then choose the corrected version.
+            </p>
+          </div>
+          <div class="game-hud" aria-label="Grammar Detective status">
+            <p>Score: <strong id="grammar-detective-score">0</strong></p>
+            <p>Case: <strong id="grammar-detective-progress">1 / 5</strong></p>
+          </div>
+        </header>
+
+        <div class="level-selector" role="group" aria-label="Grammar Detective level selection">
+          <button type="button" class="level-btn active" data-game="grammar-detective" data-level="1" aria-pressed="true">Level 1</button>
+          <button type="button" class="level-btn" data-game="grammar-detective" data-level="2" aria-pressed="false">Level 2</button>
+          <button type="button" class="level-btn" data-game="grammar-detective" data-level="3" aria-pressed="false">Level 3</button>
+        </div>
+
+        <p id="grammar-detective-loading" class="state-message state-loading" hidden>Loading grammar case...</p>
+        <p id="grammar-detective-error" class="state-message state-error" role="alert" hidden>Could not load Grammar Detective data.</p>
+
+        <div id="grammar-detective-case-container" class="question-container">
+          <div class="sentence-display-box">
+            <p class="case-label">Inspect this sentence:</p>
+            <p id="grammar-detective-sentence" class="target-sentence">
+              Because the readings were long, therefore few students finished early.
+            </p>
+          </div>
+
+          <div id="grammar-detective-options" class="choices-list" role="group" aria-label="Correction options">
+            <button type="button" class="choice-btn" data-game="grammar-detective" data-option-index="0">
+              Because the readings were long, few students finished early.
+            </button>
+            <button type="button" class="choice-btn" data-game="grammar-detective" data-option-index="1">
+              Because the readings were long; however, few students finished early.
+            </button>
+            <button type="button" class="choice-btn" data-game="grammar-detective" data-option-index="2">
+              The readings were long, therefore, few students finished early.
+            </button>
+          </div>
+        </div>
+
+        <div id="grammar-detective-feedback" class="game-feedback" role="status" aria-live="polite">
+          Select the grammatically correct revision.
+        </div>
+        <div id="grammar-detective-explanation" class="explanation-box" hidden>
+          <h4>Grammar Note</h4>
+          <p id="grammar-detective-explanation-text"></p>
+        </div>
+
+        <footer class="game-controls">
+          <button type="button" id="grammar-detective-restart" class="btn btn-secondary" data-game="grammar-detective" data-game-action="restart">
+            Restart
+          </button>
+          <button type="button" id="grammar-detective-next-question" class="btn btn-primary" data-game="grammar-detective" data-game-action="next-question" hidden>
+            Next Question
+          </button>
+          <button type="button" id="grammar-detective-next-level" class="btn btn-primary" data-game="grammar-detective" data-game-action="next-level" hidden>
+            Next Level
+          </button>
+          <button type="button" id="grammar-detective-exit" class="btn btn-secondary" data-game="grammar-detective" data-game-action="exit">
+            Exit Game
+          </button>
+        </footer>
+      </article>
+
+      <!-- Game 5: Connector Challenge -->
+      <article id="game-connector-challenge" class="game-interface is-hidden" data-game-panel="connector-challenge" aria-labelledby="connector-challenge-title" hidden>
+        <header class="game-interface-header">
+          <div>
+            <h3 id="connector-challenge-title">Game 5: Connector Challenge</h3>
+            <p id="connector-challenge-instructions" class="game-instructions">
+              Select the transition word that keeps the passage logical and cohesive before the round timer runs out.
+            </p>
+          </div>
+          <div class="game-hud" aria-label="Connector Challenge status">
+            <p>Time: <time id="connector-challenge-timer" data-timer="connector-challenge" data-default-seconds="30">00:30</time></p>
+            <p>Score: <strong id="connector-challenge-score">0</strong></p>
+            <p>Round: <strong id="connector-challenge-progress">1 / 5</strong></p>
+          </div>
+        </header>
+
+        <div class="level-selector" role="group" aria-label="Connector Challenge level selection">
+          <button type="button" class="level-btn active" data-game="connector-challenge" data-level="1" aria-pressed="true">Level 1</button>
+          <button type="button" class="level-btn" data-game="connector-challenge" data-level="2" aria-pressed="false">Level 2</button>
+          <button type="button" class="level-btn" data-game="connector-challenge" data-level="3" aria-pressed="false">Level 3</button>
+        </div>
+
+        <p id="connector-challenge-loading" class="state-message state-loading" hidden>Preparing timed challenge...</p>
+        <p id="connector-challenge-error" class="state-message state-error" role="alert" hidden>Could not load Connector Challenge items.</p>
+
+        <div id="connector-challenge-container" class="question-container">
+          <div id="connector-challenge-passage" class="sentence-display-box">
+            <p id="connector-challenge-text">
+              Digital flashcards help learners review terms on short commutes. <span id="connector-challenge-blank" class="gap-slot" aria-label="blank">[ ____ ]</span>, spaced practice works better when paired with full-sentence writing exercises.
+            </p>
+          </div>
+
+          <div id="connector-challenge-options" class="choices-grid" role="group" aria-label="Connector Challenge options">
+            <button type="button" class="choice-btn" data-game="connector-challenge" data-option-index="0">However</button>
+            <button type="button" class="choice-btn" data-game="connector-challenge" data-option-index="1">For instance</button>
+            <button type="button" class="choice-btn" data-game="connector-challenge" data-option-index="2">Therefore</button>
+            <button type="button" class="choice-btn" data-game="connector-challenge" data-option-index="3">Finally</button>
+          </div>
+        </div>
+
+        <div id="connector-challenge-feedback" class="game-feedback" role="status" aria-live="polite">
+          Pick the strongest transition for the context.
+        </div>
+
+        <footer class="game-controls">
+          <button type="button" id="connector-challenge-restart" class="btn btn-secondary" data-game="connector-challenge" data-game-action="restart">
+            Restart
+          </button>
+          <button type="button" id="connector-challenge-next-question" class="btn btn-primary" data-game="connector-challenge" data-game-action="next-question" hidden>
+            Next Question
+          </button>
+          <button type="button" id="connector-challenge-next-level" class="btn btn-primary" data-game="connector-challenge" data-game-action="next-level" hidden>
+            Next Level
+          </button>
+          <button type="button" id="connector-challenge-exit" class="btn btn-secondary" data-game="connector-challenge" data-game-action="exit">
+            Exit Game
+          </button>
+        </footer>
+      </article>
+
+      <!-- Final Quiz integrated inside Games section -->
+      <article id="quiz-interface" class="quiz-interface game-interface is-hidden" data-quiz-panel="final-quiz" data-total-questions="20" aria-labelledby="quiz-interface-title" hidden>
+        <header class="game-interface-header quiz-header">
+          <div>
+            <h3 id="quiz-interface-title">Final Mastery Quiz</h3>
+            <p class="game-instructions">
+              Answer 20 mixed questions on linking word meanings, punctuation, academic writing flow, and error correction.
+            </p>
+          </div>
+          <div class="game-hud" aria-label="Quiz status">
+            <p id="quiz-progress">Question <strong id="quiz-question-number">1</strong> of <strong id="quiz-total-questions">20</strong></p>
+            <p>Score: <strong id="quiz-score">0</strong></p>
+            <p>Time: <time id="quiz-timer" data-timer="final-quiz">00:00</time></p>
+          </div>
+        </header>
+
+        <p id="quiz-loading" class="state-message state-loading" hidden>Preparing 20 quiz questions...</p>
+        <p id="quiz-error" class="state-message state-error" role="alert" hidden>Unable to initialize quiz questions. Please retry.</p>
+
+        <div id="quiz-active-container" class="quiz-active-container">
+          <div id="quiz-question-display" class="sentence-display-box">
+            <p id="quiz-question-text" class="quiz-question-text">
+              Question 1 will load here when you start the Final Mastery Quiz.
+            </p>
+          </div>
+
+          <form id="quiz-question-form" class="quiz-form" data-quiz-form>
+            <fieldset id="quiz-options-fieldset" class="quiz-options-fieldset" aria-labelledby="quiz-question-text">
+              <legend id="quiz-options-legend">Select the best answer</legend>
+              <div id="quiz-answer-options" class="quiz-options-list">
+                <div class="quiz-option-item">
+                  <input type="radio" id="quiz-option-0" name="quiz-answer" value="0">
+                  <label for="quiz-option-0" data-option-label="0">Option A</label>
+                </div>
+                <div class="quiz-option-item">
+                  <input type="radio" id="quiz-option-1" name="quiz-answer" value="1">
+                  <label for="quiz-option-1" data-option-label="1">Option B</label>
+                </div>
+                <div class="quiz-option-item">
+                  <input type="radio" id="quiz-option-2" name="quiz-answer" value="2">
+                  <label for="quiz-option-2" data-option-label="2">Option C</label>
+                </div>
+                <div class="quiz-option-item">
+                  <input type="radio" id="quiz-option-3" name="quiz-answer" value="3">
+                  <label for="quiz-option-3" data-option-label="3">Option D</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div id="quiz-feedback" class="game-feedback" role="status" aria-live="polite">
+              Select an answer and choose Submit Answer.
+            </div>
+
+            <div class="quiz-form-actions">
+              <button type="submit" id="quiz-submit-answer" class="btn btn-primary" data-quiz-action="submit">
+                Submit Answer
+              </button>
+              <button type="button" id="quiz-next-question" class="btn btn-primary" data-quiz-action="next" hidden>
+                Next Question
+              </button>
+              <button type="button" id="quiz-exit-btn" class="btn btn-secondary" data-quiz-action="exit">
+                Back to Games Hub
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="quiz-result-container" class="quiz-result-container" hidden>
+          <h4>Quiz Results</h4>
+          <p class="quiz-result-score">
+            Final Score: <strong id="quiz-final-score">0 / 20</strong> (<span id="quiz-final-percentage">0%</span>)
+          </p>
+          <p id="quiz-result-message" class="quiz-result-summary">
+            Complete all 20 questions to view your summary and answer breakdown.
+          </p>
+
+          <div id="quiz-review-container" class="quiz-review-container">
+            <h5>Review Answers</h5>
+            <p id="quiz-review-empty" class="state-message state-empty">
+              Your question-by-question answer review will appear here after finishing the quiz.
+            </p>
+            <ol id="quiz-review-list" class="quiz-review-list"></ol>
+          </div>
+
+          <div class="game-controls">
+            <button type="button" id="quiz-restart-btn" class="btn btn-primary" data-quiz-action="restart">
+              Restart Quiz
+            </button>
+            <button type="button" id="quiz-return-hub-btn" class="btn btn-secondary" data-quiz-action="exit">
+              Return to Games Hub
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-block">
+        <p class="footer-brand">CONNEXT</p>
+        <p class="footer-tagline">Connect ideas. Make your English flow.</p>
+        <p class="footer-purpose">
+          An interactive educational web application built to help English learners and university students master linking words and transition words across structured lessons and practice games.
+        </p>
+      </div>
+
+      <div class="footer-meta">
+        <p class="footer-credit">
+          This website was created to fulfill a course assignment <span id="course-name" class="editable-course-name">TRANSLATING</span>. Create by Anisa Putri (23030250085).
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
